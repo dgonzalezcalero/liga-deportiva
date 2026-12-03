@@ -1,0 +1,43 @@
+<button class="btnInscripcion" (click)="abrirModal()">
+    INSCRÍBETE
+</button>
+
+@if (modalAbierto) {
+
+    <div class="fondoModal">
+
+        <div class="modal">
+
+            <h2>Formulario de inscripción</h2>
+
+            <form (ngSubmit)="enviarInscripcion()">
+
+                <label>Nombre y apellidos</label>
+                <input type="text" name="nombre"
+                       required [(ngModel)]="nombre">
+
+                <label>Correo</label>
+                <input type="email" name="correo"
+                       required [(ngModel)]="correo">
+
+                <label>Teléfono</label>
+                <input type="tel" name="telefono"
+                       required [(ngModel)]="tlfno">
+
+                <div class="botones">
+
+                    <button type="submit">ENVIAR</button>
+
+                    <button type="button" (click)="cerrarModal()">
+                        CANCELAR
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+}
