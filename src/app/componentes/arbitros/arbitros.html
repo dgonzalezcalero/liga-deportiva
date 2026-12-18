@@ -1,1 +1,32 @@
-<p>arbitros works!</p>
+<section class="paginaArbitros">
+
+    <h1> LISTADO DE ÁRBITROS</h1>
+
+    <p> Estos son nuestros árbitros de la liga deportiva.</p>
+
+    @if (cargando()) {
+        <p> Cargando ...</p>
+    } @else if (error()) {
+        <p> Error al cargar los árbitros ...</p>
+    } @else {
+        <div class="listaArbitros">
+
+            @for (arbitro of arbitros(); track arbitro._id) {
+
+                <article class="tarjeta">
+                    
+                    <h2>{{arbitro.nombre}}</h2>
+
+                    <p>DEPORTE: {{arbitro.deporte}}</p>
+
+                    <p>PARTIDOS ARBITRADOS: {{arbitro.partidos_arbitrados}}</p>
+
+                </article>
+
+            } @empty {
+                <p>No hay árbitros</p>
+            }
+        </div>
+
+    }
+</section>
